@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMind AI — Smart Study Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="nc" id="notif-container"></div>
+  <nav>
+    <div class="logo" onclick="showPage('home')"><div class="logo-dot"></div>StudyMind AI</div>
+    <div class="nav-links" id="nav-links">
+      <a onclick="showPage('home')" data-page="home">Home</a>
+      <a onclick="requireAuth('dashboard')" data-page="dashboard">Dashboard</a>
+      <a onclick="requireAuth('analytics')" data-page="analytics">Analytics</a>
+      <a onclick="requireAuth('study-plan')" data-page="study-plan">Study Plan</a>
+    </div>
+    <div class="nav-auth" id="nav-auth-btns">
+      <button class="btn-out" onclick="openAuth('login')">Log In</button>
+      <button class="btn-nav" onclick="openAuth('signup')">Sign Up</button>
+    </div>
+    <div class="nav-user" id="nav-user-area">
+      <div class="nav-av" id="nav-av">?</div>
+      <span class="nav-nm" id="nav-nm"></span>
+      <button class="btn-lo" onclick="logout()">Log Out</button>
+    </div>
+  </nav>
+  <div class="bnav">
+    <div class="bnav-inner">
+      <div class="bi" id="bn-home" onclick="showPage('home')"><div class="bi-icon">🏠</div><div class="bi-lbl">Home</div></div>
+      <div class="bi" id="bn-dashboard" onclick="requireAuth('dashboard')"><div class="bi-icon">📊</div><div class="bi-lbl">Dash</div></div>
+      <div class="bi" id="bn-analytics" onclick="requireAuth('analytics')"><div class="bi-icon">📈</div><div class="bi-lbl">Stats</div></div>
+      <div class="bi" id="bn-study-plan" onclick="requireAuth('study-plan')"><div class="bi-icon">📅</div><div class="bi-lbl">Plan</div></div>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div id="page-auth" class="page">
+    <div class="auth-pg">
+      <div class="auth-bg"></div><div class="auth-grid"></div>
+      <div class="auth-box">
+        <div class="auth-lp">
+          <div>
+            <div class="a-bl"><div class="logo-dot"></div>StudyMind AI</div>
+            <div class="a-tg">Learn <span>Smarter</span>,<br>Score <em>Better</em>.</div>
+            <p class="a-dc">Real progress tracking, smart analytics, and personalised plans saved to your account.</p>
+          </div>
+          <div>
+            <div class="a-ft"><div class="a-fi">📊</div>Real progress tracking</div>
+            <div class="a-ft"><div class="a-fi">📈</div>Weekly analytics charts</div>
+            <div class="a-ft"><div class="a-fi">🔔</div>Smart study reminders</div>
+            <div class="a-ft"><div class="a-fi">💾</div>Data saved per account</div>
+            <div class="a-ft"><div class="a-fi">⏱️</div>Pomodoro focus timer</div>
+          </div>
+        </div>
+        <div class="auth-rp">
+          <div class="a-tabs">
+            <button class="a-tab active" id="tab-l" onclick="switchTab('login')">Log In</button>
+            <button class="a-tab" id="tab-s" onclick="switchTab('signup')">Sign Up</button>
+          </div>
+          <div class="a-ok" id="a-ok">
+            <div style="font-size:2.8rem;margin-bottom:12px">🎉</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:6px;color:var(--text)">You're in!</div>
+            <div class="a-su" id="ok-msg">Redirecting…</div>
+            <button class="btn-auth" onclick="showPage(window._authRedirect||'dashboard')" style="max-width:200px;margin:16px auto 0">Go to Dashboard →</button>
+          </div>
+          <div class="a-form active" id="form-l">
+            <div class="a-ti">Welcome back 👋</div>
+            <div class="a-su">Sign in to your account</div>
+            <div class="a-fl"><label>EMAIL</label><div class="iw"><span class="ii">✉️</span><input class="a-in" id="l-email" type="email" placeholder="you@email.com" oninput="clearFieldError('l-email-err')"></div><div class="fe" id="l-email-err">Valid email required.</div></div>
+            <div class="a-fl"><label>PASSWORD</label><div class="iw"><span class="ii">🔒</span><input class="a-in" id="l-pass" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()" oninput="clearFieldError('l-pass-err')"><button class="it" onclick="togglePassword('l-pass',this)">👁</button></div><div class="fe" id="l-pass-err">Password required.</div></div>
+            <div class="a-row"><label class="ck-l"><input class="a-ck" type="checkbox">Remember me</label><span class="a-lk" onclick="alert('Demo: demo@studymind.ai / demo123')">Forgot?</span></div>
+            <div class="ge" id="l-gen-err">Wrong credentials — try: demo@studymind.ai / demo123</div>
+            <button class="btn-auth" id="btn-login" onclick="doLogin()">🚀 Sign In</button>
+            <div class="a-dv">or</div>
+            <button class="btn-soc" onclick="socialLogin('Google',this)"><svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>Continue with Google</button>
+            <p style="text-align:center;margin-top:18px;font-size:.79rem;color:var(--muted)">No account? <span class="a-lk" onclick="switchTab('signup')">Sign up →</span></p>
+          </div>
+          <div class="a-form" id="form-s">
+            <div class="a-ti">Create account ✨</div>
+            <div class="a-su">Start your study journey today</div>
+            <div class="a-fl"><label>FULL NAME</label><div class="iw"><span class="ii">👤</span><input class="a-in" id="s-name" type="text" placeholder="Your full name" oninput="clearFieldError('s-name-err')"></div><div class="fe" id="s-name-err">Name required.</div></div>
+            <div class="a-fl"><label>EMAIL</label><div class="iw"><span class="ii">✉️</span><input class="a-in" id="s-email" type="email" placeholder="you@email.com" oninput="clearFieldError('s-email-err')"></div><div class="fe" id="s-email-err">Valid email required.</div></div>
+            <div class="a-fl"><label>PASSWORD</label><div class="iw"><span class="ii">🔒</span><input class="a-in" id="s-pass" type="password" placeholder="Min. 6 characters" oninput="checkPasswordStrength(this.value);clearFieldError('s-pass-err')"><button class="it" onclick="togglePassword('s-pass',this)">👁</button></div><div class="str-bar"><div class="str-fill" id="str-fill"></div></div><div class="str-lbl" id="str-lbl">Enter a password</div><div class="fe" id="s-pass-err">Min 6 characters required.</div></div>
+            <div class="a-fl" style="margin-bottom:18px"><label class="ck-l"><input class="a-ck" type="checkbox" id="agree-terms">I agree to Terms &amp; Privacy Policy</label><div class="fe" id="s-terms-err">Must agree to continue.</div></div>
+            <button class="btn-auth" id="btn-signup" onclick="doSignup()">🎓 Create Account</button>
+            <p style="text-align:center;margin-top:18px;font-size:.79rem;color:var(--muted)">Have account? <span class="a-lk" onclick="switchTab('login')">Sign in →</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-bg"></div><div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="badge">✦ AI-Powered Education Platform</div>
+        <h1>Study <span>Smarter</span>,<br>Not <em>Harder</em>.</h1>
+        <p>Real progress tracking, personalised plans, and smart analytics — all in one place.</p>
+        <div class="hero-btns">
+          <button class="btn-p" onclick="requireAuth('dashboard')">🚀 Launch Dashboard</button>
+          <button class="btn-s" onclick="requireAuth('study-plan')">📅 Create Study Plan</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        
+      </div>
+    </section>
+    <section class="features-section">
+      <div class="sec-label">Why StudyMind?</div>
+      <div class="sec-title">Everything to ace your studies</div>
+      <p class="sec-sub">Real tracking, smart planning, and analytics — built for students.</p>
+      <div class="features-grid">
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(91,110,245,.10)">📅</div><h3>Smart Study Plans</h3><p>Personalised weekly timetables generated around your subjects and deadlines.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(34,201,168,.12)">📈</div><h3>Real Analytics</h3><p>Weekly charts, task trends, and subject performance based on your data.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(245,158,66,.12)">⏱️</div><h3>Pomodoro Timer</h3><p>Track real focus minutes that feed directly into your weekly study stats.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(139,92,246,.10)">✅</div><h3>Task Manager</h3><p>Track assignments and daily goals — completed tasks update progress live.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(239,68,68,.10)">🔔</div><h3>Smart Reminders</h3><p>Daily goal alerts and study reminders keep you on track automatically.</p></div>
+        <div class="feat-card"><div class="feat-icon" style="background:rgba(34,201,168,.12)">💾</div><h3>Data Persists</h3><p>All progress, tasks, and study time saved per user — never lose your data.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div>
+          <div class="dash-greeting">Good <span id="time-greeting">morning</span>, <span id="user-name">Student</span> 👋</div>
+          <div class="dash-date" id="dash-date"></div>
+        </div>
+        <button class="btn-p" onclick="requireAuth('study-plan')" style="font-size:.82rem;padding:9px 18px">+ Study Plan</button>
+      </div>
+      <div class="goal-bar">
+        <span class="goal-label">📅 Daily Goal</span>
+        <div class="goal-track"><div class="goal-fill" id="goal-fill" style="width:0%"></div></div>
+        <span class="goal-pct" id="goal-pct">0%</span>
+        <span class="goal-msg" id="goal-msg">Complete tasks to progress!</span>
+      </div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-title">Today's Progress</div>
+          <div class="ring-wrap">
+            <svg width="84" height="84" class="ring-svg">
+              <circle class="ring-bg" cx="42" cy="42" r="35"/>
+              <circle class="ring-fill" id="ring-fill" cx="42" cy="42" r="35" stroke-dasharray="220" stroke-dashoffset="220"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="ring-pct">0%</div>
+              <div class="ring-lbl">tasks done</div>
+              <div class="ring-detail" id="ring-detail">0/0 completed</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Study Streak 🔥</div>
+          <div class="streak-num" id="streak-num">0</div>
+          <div class="streak-lbl">days in a row</div>
+          <div class="streak-days" id="streak-days"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Focus Timer</div>
+          <div class="timer-modes">
+            <button class="mode-btn active" onclick="setTimerMode(this,25,'Focus')">Focus</button>
+            <button class="mode-btn" onclick="setTimerMode(this,5,'Break')">Break</button>
+            <button class="mode-btn" onclick="setTimerMode(this,15,'Long')">Long</button>
+          </div>
+          <div class="timer-display" id="timer-display">25:00</div>
+          <div class="timer-label" id="timer-label">Focus Session</div>
+          <div class="timer-btns">
+            <button class="btn-timer btn-tstart" id="timer-btn" onclick="toggleTimer()"><span id="timer-btn-text">▶ Start</span></button>
+            <button class="btn-timer btn-treset" onclick="resetTimer()">↺ Reset</button>
+          </div>
+          <div class="timer-sessions" id="timer-sessions">Sessions today: 0 · Total: 0 min</div>
+        </div>
+        <div class="card col-span-2">
+          <div class="card-title">Subject Mastery</div>
+          <div id="subject-list"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Today's Tasks</div>
+          <div class="task-input-row">
+            <input class="task-input" id="task-input" placeholder="Add a task…" onkeydown="if(event.key==='Enter')addTask()">
+            <button class="btn-add" onclick="addTask()">+</button>
+          </div>
+          <div class="task-list" id="task-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div id="page-analytics" class="page">
+    <div class="analytics-pg">
+      <div class="sec-label">Your Stats</div>
+      <div class="sec-title">Performance Analytics</div>
+      <p class="sec-sub" style="margin-top:8px">Real data from your tasks, timer sessions, and study history.</p>
+      <div class="analytics-grid">
+        <div class="stat-card"><div class="stat-card-icon" style="background:rgba(91,110,245,.10)">⏱️</div><div><div class="stat-card-val" id="an-total-time">0m</div><div class="stat-card-lbl">Total Study Time</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon" style="background:rgba(34,201,168,.12)">✅</div><div><div class="stat-card-val" id="an-tasks-done">0</div><div class="stat-card-lbl">Tasks Completed</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon" style="background:rgba(245,158,66,.12)">🔥</div><div><div class="stat-card-val" id="an-streak">0</div><div class="stat-card-lbl">Day Streak</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon" style="background:rgba(139,92,246,.10)">🍅</div><div><div class="stat-card-val" id="an-quiz-avg">0</div><div class="stat-card-lbl">Pomodoro Sessions</div></div></div>
+        <div class="chart-card"><div class="card-title">Weekly Study Time (minutes)</div><div class="bar-chart" id="weekly-chart"></div></div>
+        <div class="chart-card"><div class="card-title">Subject Performance</div><div id="perf-list" style="margin-top:10px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY PLAN -->
+  <div id="page-study-plan" class="page">
+    <div class="plan-pg">
+      <div style="margin-bottom:26px">
+        <div class="sec-label">AI Generator</div>
+        <div class="sec-title">Build Your Study Plan</div>
+        <p class="sec-sub" style="margin-top:8px">Fill in your details and get a personalised weekly timetable.</p>
+      </div>
+      <div class="plan-form">
+        <div class="form-grid">
+          <div class="form-group"><label>YOUR NAME</label><input class="form-input" id="plan-name" placeholder="e.g. Ishan Khan"></div>
+          <div class="form-group"><label>EXAM DATE</label><input class="form-input" id="plan-date" type="date"></div>
+          <div class="form-group"><label>SUBJECTS (comma-separated)</label><input class="form-input" id="plan-subjects" placeholder="Maths, Physics, CS"></div>
+          <div class="form-group"><label>DAILY STUDY HOURS</label><select class="form-select" id="plan-hours"><option value="2">2 hrs/day</option><option value="3">3 hrs/day</option><option value="4" selected>4 hrs/day</option><option value="6">6 hrs/day</option></select></div>
+          <div class="form-group"><label>LEVEL</label><select class="form-select" id="plan-level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+          <div class="form-group"><label>FOCUS MODE</label><select class="form-select" id="plan-focus"><option>Balanced</option><option>Theory Heavy</option><option>Practice Heavy</option><option>Revision Mode</option></select></div>
+        </div>
+        <button class="btn-generate" id="gen-btn" onclick="generateStudyPlan()">✨ Generate My Study Plan</button>
+      </div>
+      <div class="plan-output" id="plan-output"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

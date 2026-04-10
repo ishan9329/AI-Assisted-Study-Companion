@@ -1,0 +1,54 @@
+{
+  "app": { "name": "StudyMind AI", "version": "3.0.0", "theme": "White Glassmorphism" },
+  "demo_account": { "name": "Demo Student", "email": "demo@studymind.ai", "password": "demo123" },
+  "colors": {
+    "accent":  "#5b6ef5", "purple": "#8b5cf6", "teal":   "#22c9a8",
+    "orange":  "#f59e42", "red":    "#ef4444", "pink":   "#ec4899",
+    "glass":   "rgba(255,255,255,0.62)",
+    "border":  "rgba(255,255,255,0.75)"
+  },
+  "subjects": [
+    { "name": "Mathematics",   "color": "#5b6ef5" },
+    { "name": "Physics",       "color": "#f59e42" },
+    { "name": "Chemistry",     "color": "#22c9a8" },
+    { "name": "Computer Sci",  "color": "#ef4444" }
+  ],
+  "timer_modes": [
+    { "label": "Focus",       "minutes": 25 },
+    { "label": "Short Break", "minutes": 5  },
+    { "label": "Long Break",  "minutes": 15 }
+  ],
+  "study_plan": {
+    "slot_colors": ["#5b6ef5","#f59e42","#22c9a8","#ef4444","#8b5cf6","#ec4899"],
+    "days": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "time_slots": [
+      ["7:00–8:00 AM","8:15–9:15 AM"],
+      ["9:30–10:30 AM","10:45–11:45 AM"],
+      ["2:00–3:00 PM","3:15–4:15 PM"],
+      ["5:00–6:00 PM","6:15–7:00 PM"]
+    ],
+    "subject_tasks": {
+      "Mathematics":    ["Algebra exercises","Integration problems","Practice past papers","Review formulas"],
+      "Physics":        ["Newton's Laws","Mechanics problems","Lab report","Optics revision"],
+      "Chemistry":      ["Balance equations","Periodic table quiz","Organic chemistry","Lab preparation"],
+      "Computer Science":["Code practice","Data structures","Algorithm problems","OS concepts"],
+      "English":        ["Essay practice","Grammar exercises","Reading comprehension","Vocabulary"],
+      "Biology":        ["Cell diagrams","Genetics problems","Ecology notes","Diagram practice"]
+    }
+  },
+  "analytics": {
+    "weekly_labels": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    "bar_colors": ["#5b6ef5","#8b5cf6","#f59e42","#22c9a8","#ef4444","#ec4899","#f97316"]
+  },
+  "default_tasks": [
+    { "text": "Read Chapter 5 – Thermodynamics",     "done": false },
+    { "text": "Complete 20 integration problems",     "done": false },
+    { "text": "Watch recorded lecture – OS concepts", "done": false }
+  ],
+  "stats_schema": {
+    "totalMinutes": 0, "tasksCompleted": 0, "streak": 0, "lastDate": "",
+    "weeklyMins": [0,0,0,0,0,0,0], "subjectScores": {},
+    "todaySessions": 0, "todayMins": 0, "lastTimerDate": "", "pomSessions": 0,
+    "_note": "Stored in localStorage as sm_{email}_stats"
+  }
+}
